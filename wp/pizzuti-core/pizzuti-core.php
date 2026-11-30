@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Centro Acustico Pizzuti Core
  * Description: Logica, grafica generata, caratteri locali, Dati del Centro (shortcode), SEO, dati strutturati, anti-spam e ottimizzazione immagini per il sito Centro Acustico Pizzuti (proposta A).
- * Version:     1.0.4
+ * Version:     1.0.5
  * Text Domain: pizzuti-core
  *
  * Architettura basata su artes-core 1.0.4:
@@ -19,7 +19,7 @@ if ( defined( 'PIZZUTI_CORE_VERSION' ) ) {
 	return;
 }
 
-define( 'PIZZUTI_CORE_VERSION', '1.0.4' );
+define( 'PIZZUTI_CORE_VERSION', '1.0.5' );
 
 if ( is_admin() ) {
 	require_once __DIR__ . '/admin/pizzuti-admin.php';
@@ -477,6 +477,13 @@ add_filter(
 	'hello_elementor_page_title',
 	function () {
 		return is_404() || is_search();
+	}
+);
+
+add_filter(
+	'hello_elementor_skip_link_url',
+	function () {
+		return '#contenuto';
 	}
 );
 

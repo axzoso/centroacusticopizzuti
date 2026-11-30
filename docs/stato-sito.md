@@ -1,4 +1,4 @@
-# Stato del sito (staging) — aggiornato al 2026-11-27
+# Stato del sito (staging) — aggiornato al 2026-11-30
 
 Staging: `https://dev1.minimalstudiodev.it/` · Sito solo in italiano (`it_IT`), **solo proposta A** del mockup.
 
@@ -12,13 +12,14 @@ Staging: `https://dev1.minimalstudiodev.it/` · Sito solo in italiano (`it_IT`),
 | Elementor | `4.4.2` (attivo) | Editor atomico V4 **attivo**; Kit attivo **ID `6`** (CSS personalizzato **vuoto**) |
 | Elementor Pro | `4.4.2` (attivo) | Licenza attiva, piano **Expert**; `theme_builder_v2` attivo |
 | Novamira | `2.0.0` (attivo) | CLI `@novamira/cli` `1.4.0` autenticato via OAuth (profilo `dev1.minimalstudiodev.it`) |
-| **`pizzuti-core`** | **`1.0.4` (attivo)** | Menu **Centro Pizzuti** (7 schede), riquadro **SEO Pizzuti**, `pizzuti.css` generato (`79 KB`, `sha1 20c6eebcf8`), `pizzuti.js` (toggle `.m-menu`, `body#top`, animazioni scroll, `?motivo=`, mappa a consenso con `mappa_embed_url` da `pizzuti_dati`), Montserrat Variable locale (`woff2`), icone favicon, 16 shortcode `[pizzuti_*]`, 5 posizioni menu registrate, supporto anteprima MCP `error-404`, anti-spam moduli (limite link), modalità prova invii, ottimizzazione `sizes`/`fetchpriority` |
+| **`pizzuti-core`** | **`1.0.5` (attivo)** | Menu **Centro Pizzuti** (7 schede), riquadro **SEO Pizzuti**, `pizzuti.css` generato (`79 KB`, `sha1 20c6eebcf8`), `pizzuti.js` (toggle `.m-menu`, `body#top`, animazioni scroll, `?motivo=`, mappa a consenso con `mappa_embed_url` da `pizzuti_dati`), Montserrat Variable locale (`woff2`), icone favicon, 16 shortcode `[pizzuti_*]`, 5 posizioni menu registrate, skip-link Hello Elementor verso `#contenuto`, supporto anteprima MCP `error-404`, anti-spam moduli (limite link), modalità prova invii, ottimizzazione `sizes`/`fetchpriority`, guida `LEGGIMI-MANUTENZIONE.md` |
 
 ## Impostazioni WordPress ed Elementor
 
 | Impostazione | Stato attuale | Note |
 |---|---|---|
 | Indicizzazione (`blog_public`) | **`0` (`noindex, nofollow`)** | Corretto in staging; da rimuovere solo al lancio |
+| Pagina iniziale (`show_on_front`) | **`page` → Home `#254`** (`https://dev1.minimalstudiodev.it/`) | Privacy Policy collegata a `#3` (`wp_page_for_privacy_policy`) |
 | Permalink | **`/%postname%/`** | Allineato agli URL del mockup |
 | Fuso orario | **`Europe/Rome`** | — |
 | Titolo / Motto | `Centro Acustico Pizzuti` / `Ascolto su misura · Cosenza` | — |
@@ -45,21 +46,21 @@ Staging: `https://dev1.minimalstudiodev.it/` · Sito solo in italiano (`it_IT`),
 | `128` | Barra mobile Chiama/WhatsApp | `floating-buttons` | **`publish`** | `include/general` | 3 elementi (Chiama + WhatsApp dinamici da `[pizzuti_*]`, visibile `<900px`, `display: none` su desktop) |
 | `133` | Errore 404 Pizzuti | `error-404` | **`publish`** | `include/singular/not_found404` | 29 elementi, testo 404 + CTA Home/Chiama dinamica + 4 link utili |
 
-## Pagine e articoli (11 pagine proposta A in bozza; la 12ª è il template 404 `#133`)
+## Pagine e articoli (11 pagine proposta A **pubblicate in staging**; la 12ª è il template 404 `#133`)
 
-| ID | Titolo | Percorso atteso | Parent | Stato | Elementi | Note |
+| ID | Titolo | Percorso pubblicato | Parent | Stato | Elementi | Note |
 |---|---|---|---|---|---|---|
-| `254` | Home | `/` | — | `draft` | 153 | Include modulo `e-form` (honeypot ultimo) e recensioni; da impostare come `page_on_front` alla pubblicazione |
-| `268` | Il Centro e il Metodo | `/chi-siamo/` | — | `draft` | 88 | — |
-| `274` | Apparecchi acustici | `/apparecchi-acustici/` | — | `draft` | 141 | 5 FAQ `e-accordion` (`FAQPage` JSON-LD attivo) |
-| `280` | Prezzi | `/apparecchi-acustici/prezzi/` | `#274` | `draft` | 105 | 3 FAQ `e-accordion` (`FAQPage` JSON-LD attivo) |
-| `286` | Servizi | `/servizi/` | — | `draft` | 79 | — |
-| `292` | Controllo dell’udito | `/servizi/controllo-udito/` | `#286` | `draft` | 96 | 4 FAQ `e-accordion` (`FAQPage` JSON-LD attivo) |
-| `298` | Riparazione e assistenza | `/servizi/riparazione-assistenza-apparecchi-acustici/` | `#286` | `draft` | 97 | 3 FAQ `e-accordion` (`FAQPage` JSON-LD attivo) |
-| `304` | Contatti | `/contatti/` | — | `draft` | 107 | Include modulo `e-form` (honeypot ultimo) e mappa Google a consenso |
-| `3` | Privacy Policy | `/privacy-policy/` | — | `draft` | 76 | Bozza predefinita WP convertita in Elementor V4 (testo bozza da validare prima del lancio) |
-| `315` | Cookie Policy | `/cookie-policy/` | — | `draft` | 42 | Testo bozza da validare prima del lancio |
-| `321` | Note legali | `/note-legali/` | — | `draft` | 48 | Testo bozza da validare prima del lancio |
+| `254` | Home | `/` | — | **`publish`** | 153 | Impostata come `page_on_front`; include modulo `e-form` (honeypot ultimo) e recensioni |
+| `268` | Il Centro e il Metodo | `/chi-siamo/` | — | **`publish`** | 88 | — |
+| `274` | Apparecchi acustici | `/apparecchi-acustici/` | — | **`publish`** | 141 | 5 FAQ `e-accordion` (`FAQPage` JSON-LD attivo) |
+| `280` | Prezzi | `/apparecchi-acustici/prezzi/` | `#274` | **`publish`** | 105 | 3 FAQ `e-accordion` (`FAQPage` JSON-LD attivo) |
+| `286` | Servizi | `/servizi/` | — | **`publish`** | 79 | — |
+| `292` | Controllo dell’udito | `/servizi/controllo-udito/` | `#286` | **`publish`** | 96 | 4 FAQ `e-accordion` (`FAQPage` JSON-LD attivo) |
+| `298` | Riparazione e assistenza | `/servizi/riparazione-assistenza-apparecchi-acustici/` | `#286` | **`publish`** | 97 | 3 FAQ `e-accordion` (`FAQPage` JSON-LD attivo) |
+| `304` | Contatti | `/contatti/` | — | **`publish`** | 107 | Include modulo `e-form` (honeypot ultimo) e mappa Google a consenso |
+| `3` | Privacy Policy | `/privacy-policy/` | — | **`publish`** | 76 | Testo bozza di esempio da validare con consulente prima del lancio |
+| `315` | Cookie Policy | `/cookie-policy/` | — | **`publish`** | 42 | Testo bozza di esempio da validare con consulente prima del lancio |
+| `321` | Note legali | `/note-legali/` | — | **`publish`** | 48 | Testo bozza di esempio da validare con consulente prima del lancio |
 
 *Nel cestino (recuperabili):* pagina di prova Fase 1 `#40` (`[Prova Fase 1] Testata Home`), post predefinito `#1` (`Hello world!`).
 
@@ -92,4 +93,4 @@ Staging: `https://dev1.minimalstudiodev.it/` · Sito solo in italiano (`it_IT`),
 ## Backup e tracciamento
 
 - Backup JSON in `tools/out/` (non versionato): `prova-fase1-backup.json`, `import-media-backup.json`, `pizzuti-core.zip`, `menu-backup.json`, `fase3-backup.json`, `fase3-template.json`, `fase4-backup.json`, `fase4-pagine.json`, `parita/fase4/riepilogo-fase4.json`.
-- Novamira journal `group_id`: `760f93789035334fcc6663a3c792507a` (staging Fase 2), `f757423e8720c2f6ad60e0e70c9e5993` (menu WP in `#122`/`#125`), `89c9ff5189176053159da7ad1ad125b9` (`_elementor_edit_mode=builder` su `#3`).
+- Novamira journal `group_id`: `760f93789035334fcc6663a3c792507a` (staging Fase 2), `f757423e8720c2f6ad60e0e70c9e5993` (menu WP in `#122`/`#125`), `89c9ff5189176053159da7ad1ad125b9` (`_elementor_edit_mode=builder` su `#3`), `2983308c0b7b75a45689bb5adb111fa9` (Home statica `#254` + flush permalink Fase 5).

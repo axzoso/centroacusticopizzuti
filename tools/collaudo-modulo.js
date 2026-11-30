@@ -77,16 +77,19 @@ async function provaInvio(url, { motivoQuery = null, honeypot = false, messaggio
 (async () => {
   const st = JSON.parse(fs.readFileSync(statoFile, 'utf8')).pagine;
   const el = await connetti('elementor');
+  const BASE = 'https://dev1.minimalstudiodev.it';
   const target = [
-    { chiave: 'contatti', id: st.contatti.id, motivoQuery: 'auricolari', attesoMotivo: 'auricolari' },
-    { chiave: 'home', id: st.home.id, motivoQuery: 'ssn', attesoMotivo: 'SSN' },
+    { chiave: 'contatti', id: st.contatti.id, stato: st.contatti.stato, percorso: st.contatti.percorso, motivoQuery: 'auricolari', attesoMotivo: 'auricolari' },
+    { chiave: 'home', id: st.home.id, stato: st.home.stato, percorso: st.home.percorso, motivoQuery: 'ssn', attesoMotivo: 'SSN' },
   ];
 
-  nvPhp("update_option('pizzuti_prova_invio', 1, false); update_option('pizzuti_prova_invio_log', [], false); return 1;", 'Accende modalità prova invii per collaudo moduli Fase 4.', 'mod-on');
+  nvPhp("update_option('pizzuti_prova_invio', 1, false); update_option('pizzuti_prova_invio_log', [], false); return 1;", 'Accende modalità prova invii per collaudo moduli Fase 5.', 'mod-on');
   let ko = 0;
   try {
     for (const t of target) {
-      const prev = await el.callJson('elementor-create-preview-link', { post_id: t.id });
+      const targetUrl = t.stato === 'publish'
+        ? BASE + t.percorso
+        : (await el.callJson('elementor-create-preview-link', { post_id: t.id })).url;
       const casi = [
         { nome: `invio normale (?motivo=${t.motivoQuery})`, opz: { motivoQuery: t.motivoQuery, messaggio: 'Richiesta di collaudo in modalità prova (nessuna email reale).' }, atteso: 'successo', emailAttese: 1 },
         { nome: 'honeypot compilato (bot)', opz: { honeypot: true, messaggio: 'Messaggio di prova bot.' }, atteso: 'errore', emailAttese: 0 },
@@ -94,7 +97,7 @@ async function provaInvio(url, { motivoQuery = null, honeypot = false, messaggio
       ];
       for (const c of casi) {
         const prima = nvPhp("return count((array) get_option('pizzuti_prova_invio_log', []));", 'Legge log invii prima del test.', 'mod-log1');
-        const r = await provaInvio(prev.url, c.opz);
+        const r = await provaInvio(targetUrl, c.opz);
         await sleep(1200);
         const log = nvPhp("return array_values((array) get_option('pizzuti_prova_invio_log', []));", 'Legge log invii dopo il test.', 'mod-log2');
         const nuove = log.slice(prima);

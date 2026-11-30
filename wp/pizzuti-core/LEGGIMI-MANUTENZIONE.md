@@ -34,6 +34,10 @@ Questa guida è per chi gestisce il sito ogni giorno (o subentra nella manutenzi
 - Per provare l'invio senza scrivere al cliente: **Centro Pizzuti → Moduli → Modalità prova**. Le email vengono intercettate e mostrate nel registro della stessa pagina. **Ricorda di spegnere la modalità prova** dopo il test.
 - In produzione installare e configurare un plugin SMTP (es. WP Mail SMTP) per evitare che le richieste finiscano nello spam.
 
+### Aggiornare i menu di navigazione e i blocchi globali (Header, Footer, Barra mobile, 404)
+- Le voci di menu si modificano da **Aspetto → Menu**: `Menu principale` (header desktop), `Menu mobile` (header smartphone), `Footer Il Centro`, `Footer Servizi`, `Footer Legali`.
+- Header (`#122`), Footer (`#125`), Barra mobile Chiama/WhatsApp (`#128`) e Pagina 404 (`#133`) si modificano da **Template → Theme Builder** (oppure dai link diretti in fondo a **Centro Pizzuti → Stato**).
+
 ### Pubblicare una pagina in bozza o svuotare le cache
 - Vai in **Centro Pizzuti → Manutenzione**: puoi svuotare in un clic la cache di Elementor e di WordPress, rigenerare i permalink e pubblicare le pagine in bozza.
 
@@ -44,8 +48,9 @@ Questa guida è per chi gestisce il sito ogni giorno (o subentra nella manutenzi
 
 ## Prima di andare online (checklist)
 
-1. Sostituire tutti i **Dati del Centro** di esempio e togliere le spunte "esempio".
-2. Far verificare da un consulente legale le pagine **Privacy Policy**, **Cookie Policy** e **Note legali**.
-3. Configurare un **plugin SMTP** per l'invio affidabile delle email e un **banner cookie** per i contenuti di terze parti.
-4. Spegnere la **Modalità prova** dei moduli (se accesa).
-5. Disattivare **Scoraggia i motori di ricerca** in **Impostazioni → Lettura** solo sul dominio definitivo.
+1. Sostituire tutti i **Dati del Centro** di esempio e togliere le spunte "esempio" (la scheda **Stato** deve passare a verde).
+2. Sostituire le **foto placeholder** attualmente caricate in Libreria media con le foto definitive approvate dal cliente, mantenendo compilato il Testo alternativo (`alt`).
+3. Far verificare da un consulente legale le pagine **Privacy Policy**, **Cookie Policy** e **Note legali**.
+4. Configurare un **plugin SMTP** per l'invio affidabile delle email e un **banner cookie** per i contenuti di terze parti (mappa Google).
+5. Spegnere la **Modalità prova** dei moduli (se accesa).
+6. Disattivare **Scoraggia i motori di ricerca** in **Impostazioni → Lettura** solo sul dominio definitivo.

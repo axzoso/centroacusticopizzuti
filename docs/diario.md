@@ -4,6 +4,18 @@ Voci brevi (5-10 righe): data, attività, ID creati/modificati, esito delle veri
 
 ---
 
+## 2026-11-30 — Fase 5: pubblicazione in staging, verifiche complete sugli URL reali e consegna
+
+- Pubblicate (con conferma utente, `noindex` attivo) tutte le **11 pagine** della proposta A (`#254`, `#268`, `#274`, `#280`, `#286`, `#292`, `#298`, `#304`, `#3`, `#315`, `#321`) e impostata **Home `#254`** come pagina iniziale statica (`show_on_front = page`, `page_on_front = 254`, `wp_page_for_privacy_policy = 3`, permalink rigenerati, Novamira `group_id: 2983308c0b7b75a45689bb5adb111fa9`).
+- Aggiornato **`pizzuti-core` `1.0.5`** (ZIP `206753 byte`, `php -l` OK, 0 errori PHP): allineato lo skip-link di Hello Elementor da `#content` a `#contenuto` (`hello_elementor_skip_link_url`) e aggiornata la guida `LEGGIMI-MANUTENZIONE.md` (menu, Theme Builder e nota foto placeholder nella checklist pre-lancio).
+- Suite completa di verifiche Fase 5 sugli URL reali di `https://dev1.minimalstudiodev.it/` (**0 errori su tutti gli script**):
+  - `verifica-seo.js`: **11/11** pagine HTTP 200 + 404 HTTP 404, **11/11** title e description esatti e unici, `H1=1`, `0` immagini senza alt, **4/4** `FAQPage` JSON-LD, `noindex` attivo, `LocalBusiness` soppresso finché restano dati esempio.
+  - `controllo-link.js`: **11/11** percorsi interni HTTP 200, **76/76** ancore interne risolte nel DOM, `0` link a `/proposta-b/`, **4/4** voci attive `aria-current="page"` + `body#top`.
+  - `salute-pagine.js`: **11/11** pagine + 404 tutte `OK` a `1440/390/320 px`, `0px` scroll orizzontale, `0` immagini rotte, `0` errori console, `0` 4xx/5xx, peso Home `@1440px` = **661 KB**.
+  - `verifica-font.js`: **0** richieste a Google Fonts, `Montserrat Variable:100 900` servito da `montserrat-latin-wght-normal.woff2` locale.
+  - `collaudo-modulo.js` su `/contatti/` e `/`: **6/6** scenari verdi (invio normale + `?motivo=auricolari`/`ssn`, honeypot bloccato, anti-spam 4 link bloccato, modalità prova spenta). `verifica-contenuti.js`: © 2026 ovunque, recapiti coerenti, segnaposto censiti per la Fase 6.
+- **Consegna staging completata.** Resta solo la **Fase 6 (pre-lancio, decisioni del cliente)**: dati reali al posto degli esempi, sostituzione foto placeholder, revisione legale di Privacy/Cookie/Note legali, banner cookie, SMTP, dominio definitivo e rimozione `noindex`.
+
 ## 2026-11-27 — Fase 4: pubblicazione template Fase 3, 2 scatti placeholder e 11 pagine proposta A in bozza
 
 - Pubblicati (con conferma utente) i **4 template Theme Builder** (`#122` Header, `#125` Footer, `#128` Barra mobile, `#133` Errore 404). Caricati i 2 scatti placeholder (`#136` `nonno-nipote.jpg`, `#137` `telefono-sorriso.jpg`; 19 media totali in `tools/css/immagini.json`, tutte le foto considerate placeholder fino alla pre-produzione).

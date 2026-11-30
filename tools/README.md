@@ -23,5 +23,10 @@ Backup, ZIP e schermate vanno in `tools/out/` (ignorata da Git).
 | `node tools/costruisci-fase4.js --piano\|--esegui\|--rollback [--solo ...]` | Crea/aggiorna le 11 pagine WordPress della proposta A **in bozza** (100% atomiche V4, gerarchia URL e meta SEO dal mockup) |
 | `node tools/verifica-fase4.js [--solo ...]` | Verifica parità (1440 e 390 px), H1, SEO title/desc, immagini, FAQPage JSON-LD, 0 Google Fonts e 0px scroll X sulle 11 pagine in bozza |
 | `node tools/collaudo-modulo.js` | Collaudo end-to-end dei moduli `e-form` di Contatti e Home in modalità prova (`?motivo=`, invio, honeypot, anti-spam 4 link) |
+| `node tools/pubblica-fase5.js` | Pubblica le 11 pagine, imposta Home `#254` come pagina iniziale statica, rigenera permalink e svuota cache |
+| `node tools/salute-pagine.js [percorsi…]` | Verifica HTTP 200 + 404, 1 H1, 0 immagini rotte, 0 errori console, 0 4xx/5xx, 0 Google Fonts, 0px scroll X a 1440/390/320 px e peso Home |
+| `node tools/verifica-seo.js` | Verifica sulle 11 pagine + 404: HTTP 200/404, title e description esatti e unici, OG, H1, alt, FAQPage JSON-LD, `noindex` |
+| `node tools/controllo-link.js` | Verifica tutti i link interni, le ancore nel DOM, assenza di `/proposta-b/` e voce attiva `aria-current="page"` |
+| `node tools/verifica-contenuti.js` | Verifica anno corrente, coerenza recapiti, assenza proposta B/Google Fonts e censimento segnaposto per la Fase 6 |
 | `node tools/parita.js <nome> <url-mockup> <url-staging\|@id>` | Confronto pixel a pixel, Δ altezza e scroll orizzontale (1440, 390, 320 px) |
 | `node tools/affianca.js <nome> <larghezza> <y0> <y1> [--diff]` | Affianca gli screenshot di `parita.js` |
