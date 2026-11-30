@@ -95,7 +95,7 @@ function serializzaAlbero(radici) {
 function costruisciHeader() {
   const logoId = mappaImg['/logos/logo-color.png'].id;
   return serializzaAlbero([
-    W('e-div-block', { tag: 'header' }, ['site-header'], [
+    W('e-div-block', { tag: 'div' }, ['site-header'], [
       W('e-div-block', { tag: 'div' }, ['container'], [
         W('e-div-block', { tag: 'a', link: { destination: '/', tag: 'a' } }, ['brand'], [
           W('e-image', { image: { src: { id: logoId }, size: 'full' } }, [], [], 'logo'),
@@ -103,12 +103,12 @@ function costruisciHeader() {
         // Menu mobile (stesso aspetto di <details class="m-menu"> + menu WordPress "menu-mobile")
         W('e-div-block', { tag: 'div' }, ['m-menu'], [
           W('e-button', { text: 'Menu', tag: 'button' }, ['m-menu-summary'], [], 'menu-btn'),
-          W('e-div-block', { tag: 'nav' }, ['m-menu-nav'], [
+          W('e-div-block', { tag: 'div' }, ['m-menu-nav'], [
             W('nav-menu', { menu_name: 'menu-mobile', layout: 'vertical', pointer: 'none', dropdown: 'none' }, [], [], 'nav-mobile'),
           ], 'm-menu-nav'),
         ], 'm-menu'),
         // Menu desktop (menu WordPress "menu-principale")
-        W('e-div-block', { tag: 'nav' }, ['pizzuti-header-nav'], [
+        W('e-div-block', { tag: 'div' }, ['pizzuti-header-nav'], [
           W('nav-menu', { menu_name: 'menu-principale', layout: 'horizontal', pointer: 'none', dropdown: 'none' }, [], [], 'nav-desktop'),
         ], 'header-nav'),
         // CTA telefono (dinamica da pizzuti_dati)
@@ -131,7 +131,7 @@ function costruisciFooter() {
   );
 
   return serializzaAlbero([
-    W('e-div-block', { tag: 'footer' }, ['site-footer', 'on-dark'], [
+    W('e-div-block', { tag: 'div' }, ['site-footer', 'on-dark'], [
       W('e-div-block', { tag: 'div' }, ['container', 'footer-grid'], [
         // Col 1: Brand + tagline + social
         W('e-div-block', { tag: 'div' }, ['footer-brand'], [
@@ -147,12 +147,12 @@ function costruisciFooter() {
           ], 'footer-social'),
         ], 'footer-brand'),
         // Col 2: Il Centro (menu WP)
-        W('e-div-block', { tag: 'nav' }, ['footer-col'], [
+        W('e-div-block', { tag: 'div' }, ['footer-col'], [
           W('e-heading', { tag: 'h2', title: 'Il Centro' }, [], [], 'h2-centro'),
           W('nav-menu', { menu_name: 'footer-il-centro', layout: 'vertical', pointer: 'none', dropdown: 'none' }, [], [], 'nav-f-centro'),
         ], 'col-centro'),
         // Col 3: Servizi (menu WP)
-        W('e-div-block', { tag: 'nav' }, ['footer-col'], [
+        W('e-div-block', { tag: 'div' }, ['footer-col'], [
           W('e-heading', { tag: 'h2', title: 'Servizi' }, [], [], 'h2-servizi'),
           W('nav-menu', { menu_name: 'footer-servizi', layout: 'vertical', pointer: 'none', dropdown: 'none' }, [], [], 'nav-f-servizi'),
         ], 'col-servizi'),
@@ -229,7 +229,7 @@ function costruisci404() {
   );
 
   return serializzaAlbero([
-    W('e-div-block', { tag: 'div' }, ['page-root', 'inner'], [
+    W('e-div-block', { tag: 'main', _cssid: 'contenuto' }, ['page-root', 'inner'], [
       W('e-div-block', { tag: 'section' }, ['nf'], [
         W('e-div-block', { tag: 'div' }, ['container', 'nf-grid'], [
           W('e-div-block', { tag: 'div' }, ['nf-text'], [

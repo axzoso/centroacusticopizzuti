@@ -4,6 +4,15 @@ Voci brevi (5-10 righe): data, attività, ID creati/modificati, esito delle veri
 
 ---
 
+## 2026-11-30 — Audit accessibilità WCAG 2.1/2.2 AA e risoluzione Priorità 1 (`pizzuti-core 1.0.7`)
+
+- Commit e push copia di sicurezza moduli Elementor (`6c1386a`).
+- Eseguito audit completo di accessibilità sullo staging (11 pagine + 404 × desktop `1440px` e mobile `390px`, `axe-core 4.10.3` + test interattivi da tastiera) e risolti tutti i problemi di **Priorità 1**:
+  - **Skip-link `Vai al contenuto` visibile al focus e unico dentro `<header>`:** stilato `.skip-link.screen-reader-text:focus/:focus-visible` (`185×49px`, `#0b1a2c`/`#fff`, `outline: 3px solid #b6cae4`) in `tools/css/adattamenti.css` e inserito server-side dentro `<header class="elementor-location-header">` in `pizzuti-core 1.0.7` (disattivato il duplicato fuori landmark di Hello Elementor).
+  - **Focus visibile nei moduli:** aggiunto `outline: 3px solid var(--ink)` per `.form :focus-visible` e `.form .check input[type="checkbox"]:focus-visible` (risolti checkbox senza outline e focus bianco su bianco nella card del modulo Home dentro `.tone-ink.on-dark`).
+  - **Landmark puliti e univoci:** convertiti i container interni duplicati da `header`/`footer`/`nav` a `div` in `#122` e `#125` (`Novamira group_id: 791d023f925a651f8c69a29958fc91c0`), impostato `<main id="contenuto">` sulla 404 `#133` (`group_id: ee729129932316400baf5d8d8442e31a`), sincronizzato `tools/costruisci-fase3.js` e assegnati `aria-label` italiani univoci ai `<nav>` in `pizzuti.js`.
+- Ri-verifica live: **`axe-core` = 0 violazioni su tutte le 12 rotte × 2 viewport (24/24)**, test tastiera confermati (`1` solo skip-link visibile al focus, `outline: 3px solid #0b1a2c` su `#hm-privacy` / link privacy / pulsante invio), `controllo-link.js` = **0 errori** (11 percorsi, 76 ancore, 4/4 stati attivi).
+
 ## 2026-11-30 — Testi SEO definitivi (3ª persona), WP Mail SMTP 4.10.5 e Complianz GDPR 7.5.9
 
 - Commit e push chiusura Fase 5 su `origin/main` (`880c139`).

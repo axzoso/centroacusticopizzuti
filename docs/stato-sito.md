@@ -14,7 +14,7 @@ Staging: `https://dev1.minimalstudiodev.it/` · Sito solo in italiano (`it_IT`),
 | Novamira | `2.0.0` (attivo) | CLI `@novamira/cli` `1.4.0` autenticato via OAuth (profilo `dev1.minimalstudiodev.it`) |
 | **`WP Mail SMTP`** | **`4.10.5` (attivo)** | Configurato su **`smtps.aruba.it:465` (SSL, auth `info@centroacusticopizzuti.it`)**, `from_email_force: true`, `from_name_force: true` (`Centro Acustico Pizzuti`); handshake e login SMTP verificati live (`194 ms`) |
 | **`Complianz GDPR`** | **`7.5.9` (attivo)** | Wizard UE/Italia completato, collegato alle pagine esistenti `#315` (`/cookie-policy/`) e `#3` (`/privacy-policy/`), banner cookie in palette Pizzuti (`bottom-right`, rialzato sopra `.contact-bar` su mobile, 0 Google Fonts) |
-| **`pizzuti-core`** | **`1.0.6` (attivo)** | Menu **Centro Pizzuti** (7 schede), riquadro **SEO Pizzuti**, `pizzuti.css` generato (`80 KB`, `sha1 3a486fef2a`), `pizzuti.js` (toggle `.m-menu`, `body#top`, animazioni scroll, `?motivo=` incluso `domicilio`, mappa a consenso con `mappa_embed_url` da `pizzuti_dati`), Montserrat Variable locale (`woff2`), icone favicon, 16 shortcode `[pizzuti_*]`, 5 posizioni menu registrate, skip-link `#contenuto`, supporto anteprima MCP `error-404`, anti-spam moduli, modalità prova invii, ottimizzazione `sizes`/`fetchpriority`, guida `LEGGIMI-MANUTENZIONE.md` |
+| **`pizzuti-core`** | **`1.0.7` (attivo)** | Menu **Centro Pizzuti** (7 schede), riquadro **SEO Pizzuti**, `pizzuti.css` generato (`sha1 d594749e4e`, skip-link visibile al focus e anelli `:focus-visible` `#0b1a2c` nei moduli anche su sezione scura), `pizzuti.js` (`aria-label` univoci in italiano sui `<nav>`, toggle `.m-menu`, `body#top`, animazioni scroll, `?motivo=` incluso `domicilio`, mappa a consenso con `mappa_embed_url` da `pizzuti_dati`), Montserrat Variable locale (`woff2`), icone favicon, 16 shortcode `[pizzuti_*]`, 5 posizioni menu registrate, skip-link unico dentro `<header>` (`#contenuto`), supporto anteprima MCP `error-404`, anti-spam moduli, modalità prova invii, ottimizzazione `sizes`/`fetchpriority`, guida `LEGGIMI-MANUTENZIONE.md` |
 
 ## Impostazioni WordPress ed Elementor
 
@@ -43,10 +43,10 @@ Staging: `https://dev1.minimalstudiodev.it/` · Sito solo in italiano (`it_IT`),
 
 | ID | Titolo | Tipo Theme Builder | Stato | Condizione di visualizzazione | Note |
 |---|---|---|---|---|---|
-| `122` | Header Pizzuti | `header` | **`publish`** | `include/general` | 11 elementi, 2 widget `nav-menu` (`menu-principale`, `menu-mobile`), CTA telefono dinamica |
-| `125` | Footer Pizzuti | `footer` | **`publish`** | `include/general` | 50 elementi, 3 widget `nav-menu` (`footer-il-centro`, `footer-servizi`, `footer-legali`), contatti/orari/social/copyright da `[pizzuti_*]` |
+| `122` | Header Pizzuti | `header` | **`publish`** | `include/general` | 11 elementi, container interni `div` (singolo landmark `<header>` del Theme Builder + skip-link interno), 2 widget `nav-menu` (`menu-principale`, `menu-mobile`), CTA telefono dinamica |
+| `125` | Footer Pizzuti | `footer` | **`publish`** | `include/general` | 50 elementi, container interni `div` (singolo landmark `<footer>` del Theme Builder), 3 widget `nav-menu` (`footer-il-centro`, `footer-servizi`, `footer-legali`) con `aria-label` in italiano, contatti/orari/social/copyright da `[pizzuti_*]` |
 | `128` | Barra mobile Chiama/WhatsApp | `floating-buttons` | **`publish`** | `include/general` | 3 elementi (Chiama + WhatsApp dinamici da `[pizzuti_*]`, visibile `<900px`, `display: none` su desktop) |
-| `133` | Errore 404 Pizzuti | `error-404` | **`publish`** | `include/singular/not_found404` | 29 elementi, testo 404 + CTA Home/Chiama dinamica + 4 link utili |
+| `133` | Errore 404 Pizzuti | `error-404` | **`publish`** | `include/singular/not_found404` | 29 elementi, radice `<main id="contenuto">`, testo 404 + CTA Home/Chiama dinamica + 4 link utili |
 
 ## Pagine e articoli (11 pagine proposta A **pubblicate in staging**; la 12ª è il template 404 `#133`)
 
@@ -95,4 +95,4 @@ Staging: `https://dev1.minimalstudiodev.it/` · Sito solo in italiano (`it_IT`),
 ## Backup e tracciamento
 
 - Backup JSON in `tools/out/` (non versionato): `prova-fase1-backup.json`, `import-media-backup.json`, `pizzuti-core.zip`, `menu-backup.json`, `fase3-backup.json`, `fase3-template.json`, `fase4-backup.json`, `fase4-pagine.json`, `parita/fase4/riepilogo-fase4.json`.
-- Novamira journal `group_id`: `760f93789035334fcc6663a3c792507a` (staging Fase 2), `f757423e8720c2f6ad60e0e70c9e5993` (menu WP in `#122`/`#125`), `89c9ff5189176053159da7ad1ad125b9` (`_elementor_edit_mode=builder` su `#3`), `2983308c0b7b75a45689bb5adb111fa9` (Home statica `#254` + flush permalink Fase 5).
+- Novamira journal `group_id`: `760f93789035334fcc6663a3c792507a` (staging Fase 2), `f757423e8720c2f6ad60e0e70c9e5993` (menu WP in `#122`/`#125`), `89c9ff5189176053159da7ad1ad125b9` (`_elementor_edit_mode=builder` su `#3`), `2983308c0b7b75a45689bb5adb111fa9` (Home statica `#254` + flush permalink Fase 5), `85dc26ce319e475148821eab52244c46` (`collect-submissions` su `#254`/`#304`), `791d023f925a651f8c69a29958fc91c0` (landmark `#122`/`#125`), `ee729129932316400baf5d8d8442e31a` (`main#contenuto` su 404 `#133`).

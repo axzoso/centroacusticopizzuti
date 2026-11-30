@@ -29,10 +29,28 @@
     document.querySelectorAll('.site-header .brand').forEach(function (a) {
       if (!a.hasAttribute('aria-label')) a.setAttribute('aria-label', 'Centro Acustico Pizzuti, home');
     });
+    var navLabels = {
+      'menu-principale': i18n.nav_principale || 'Principale',
+      'menu-mobile': i18n.nav_mobile || 'Principale (mobile)',
+      'footer-il-centro': i18n.nav_footer_centro || 'Il Centro',
+      'footer-servizi': i18n.nav_footer_servizi || 'Servizi',
+      'footer-legali': i18n.nav_footer_legali || 'Pagine legali'
+    };
+    document.querySelectorAll('nav.elementor-nav-menu--main').forEach(function (nav) {
+      var cur = (nav.getAttribute('aria-label') || '').trim();
+      if (navLabels[cur]) {
+        nav.setAttribute('aria-label', navLabels[cur]);
+      } else if (!cur) {
+        nav.setAttribute('aria-label', nav.closest('.m-menu') ? (i18n.nav_mobile || 'Principale (mobile)') : (i18n.nav_principale || 'Principale'));
+      }
+    });
     document.querySelectorAll('.site-header nav').forEach(function (nav) {
       if (!nav.hasAttribute('aria-label')) {
         nav.setAttribute('aria-label', nav.closest('.m-menu') ? (i18n.nav_mobile || 'Principale (mobile)') : (i18n.nav_principale || 'Principale'));
       }
+    });
+    document.querySelectorAll('nav.nf-links').forEach(function (nav) {
+      if (!nav.hasAttribute('aria-label')) nav.setAttribute('aria-label', i18n.nav_404 || 'Pagine utili');
     });
     document.querySelectorAll('.footer-social a.pizzuti-ico-facebook').forEach(function (a) {
       if (!a.hasAttribute('aria-label')) a.setAttribute('aria-label', 'Facebook (si apre in una nuova scheda)');

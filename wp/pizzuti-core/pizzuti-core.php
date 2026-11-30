@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Centro Acustico Pizzuti Core
  * Description: Logica, grafica generata, caratteri locali, Dati del Centro (shortcode), SEO, dati strutturati, anti-spam e ottimizzazione immagini per il sito Centro Acustico Pizzuti (proposta A).
- * Version:     1.0.6
+ * Version:     1.0.7
  * Text Domain: pizzuti-core
  *
  * Architettura basata su artes-core 1.0.4:
@@ -19,7 +19,7 @@ if ( defined( 'PIZZUTI_CORE_VERSION' ) ) {
 	return;
 }
 
-define( 'PIZZUTI_CORE_VERSION', '1.0.6' );
+define( 'PIZZUTI_CORE_VERSION', '1.0.7' );
 
 if ( is_admin() ) {
 	require_once __DIR__ . '/admin/pizzuti-admin.php';
@@ -487,6 +487,37 @@ add_filter(
 	}
 );
 
+// Quando l'header è gestito dal Theme Builder, inserisce lo skip-link dentro <header> (evita contenuto fuori landmark).
+add_filter(
+	'hello_elementor_enable_skip_link',
+	function ( $enabled ) {
+		return function_exists( 'elementor_theme_do_location' ) ? false : $enabled;
+	},
+	99
+);
+
+add_filter(
+	'elementor/frontend/the_content',
+	function ( $html ) {
+		static $inserito = false;
+		if ( $inserito || is_admin() || ! is_string( $html ) ) {
+			return $html;
+		}
+		if ( false === strpos( $html, 'elementor-location-header' ) || false !== strpos( $html, 'skip-link' ) ) {
+			return $html;
+		}
+		$skip     = '<a class="skip-link screen-reader-text" href="#contenuto">' . esc_html( pizzuti_t( 'Vai al contenuto', 'skip_link' ) ) . '</a>';
+		$nuovo    = preg_replace( '/(<header\b[^>]*elementor-location-header[^>]*>)/i', '$1' . $skip, $html, 1, $count );
+		if ( $count > 0 && is_string( $nuovo ) ) {
+			$inserito = true;
+			return $nuovo;
+		}
+
+		return $html;
+	},
+	10
+);
+
 // Disattiva i Google Fonts di Elementor su tutto il frontend (zero richieste verso Google).
 add_filter( 'elementor/frontend/print_google_fonts', '__return_false' );
 
@@ -525,10 +556,14 @@ function pizzuti_form_preselection_data() {
 			'altro'      => 'Altre informazioni',
 		),
 		'i18n'   => array(
-			'contatti_rapidi' => pizzuti_t( 'Contatti rapidi', 'aria_contatti_rapidi' ),
-			'nav_principale'  => pizzuti_t( 'Principale', 'aria_nav_principale' ),
-			'nav_mobile'      => pizzuti_t( 'Principale (mobile)', 'aria_nav_mobile' ),
-			'mappa_titolo'    => pizzuti_t( 'Mappa: come raggiungere il Centro Acustico Pizzuti', 'mappa_iframe_title' ),
+			'contatti_rapidi'   => pizzuti_t( 'Contatti rapidi', 'aria_contatti_rapidi' ),
+			'nav_principale'    => pizzuti_t( 'Principale', 'aria_nav_principale' ),
+			'nav_mobile'        => pizzuti_t( 'Principale (mobile)', 'aria_nav_mobile' ),
+			'nav_footer_centro' => pizzuti_t( 'Il Centro', 'aria_nav_footer_centro' ),
+			'nav_footer_servizi'=> pizzuti_t( 'Servizi', 'aria_nav_footer_servizi' ),
+			'nav_footer_legali' => pizzuti_t( 'Pagine legali', 'aria_nav_footer_legali' ),
+			'nav_404'           => pizzuti_t( 'Pagine utili', 'aria_nav_404' ),
+			'mappa_titolo'      => pizzuti_t( 'Mappa: come raggiungere il Centro Acustico Pizzuti', 'mappa_iframe_title' ),
 		),
 	);
 }
