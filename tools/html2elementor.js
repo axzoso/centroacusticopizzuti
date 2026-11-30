@@ -259,7 +259,7 @@ function converti(nodiIn, opzioni = {}) {
 
     return [W('e-form', cssid({
       'form-name': file.includes('contatti') ? 'Richiesta appuntamento (Contatti)' : 'Richiesta appuntamento (Home)',
-      'actions-after-submit': ['email'],
+      'actions-after-submit': ['email', 'collect-submissions'],
       email: {
         to: ['info@centroacusticopizzuti.it'],
         subject: 'Nuova richiesta di contatto dal sito',

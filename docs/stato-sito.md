@@ -12,7 +12,7 @@ Staging: `https://dev1.minimalstudiodev.it/` · Sito solo in italiano (`it_IT`),
 | Elementor | `4.4.2` (attivo) | Editor atomico V4 **attivo**; Kit attivo **ID `6`** (CSS personalizzato **vuoto**) |
 | Elementor Pro | `4.4.2` (attivo) | Licenza attiva, piano **Expert**; `theme_builder_v2` attivo |
 | Novamira | `2.0.0` (attivo) | CLI `@novamira/cli` `1.4.0` autenticato via OAuth (profilo `dev1.minimalstudiodev.it`) |
-| **`WP Mail SMTP`** | **`4.10.5` (attivo)** | Configurato mittente `Centro Acustico Pizzuti` (`from_name_force: true`, mailer `mail` pronto da commutare su SMTP definitivo con credenziali produzione) |
+| **`WP Mail SMTP`** | **`4.10.5` (attivo)** | Configurato su **`smtps.aruba.it:465` (SSL, auth `info@centroacusticopizzuti.it`)**, `from_email_force: true`, `from_name_force: true` (`Centro Acustico Pizzuti`); handshake e login SMTP verificati live (`194 ms`) |
 | **`Complianz GDPR`** | **`7.5.9` (attivo)** | Wizard UE/Italia completato, collegato alle pagine esistenti `#315` (`/cookie-policy/`) e `#3` (`/privacy-policy/`), banner cookie in palette Pizzuti (`bottom-right`, rialzato sopra `.contact-bar` su mobile, 0 Google Fonts) |
 | **`pizzuti-core`** | **`1.0.6` (attivo)** | Menu **Centro Pizzuti** (7 schede), riquadro **SEO Pizzuti**, `pizzuti.css` generato (`80 KB`, `sha1 3a486fef2a`), `pizzuti.js` (toggle `.m-menu`, `body#top`, animazioni scroll, `?motivo=` incluso `domicilio`, mappa a consenso con `mappa_embed_url` da `pizzuti_dati`), Montserrat Variable locale (`woff2`), icone favicon, 16 shortcode `[pizzuti_*]`, 5 posizioni menu registrate, skip-link `#contenuto`, supporto anteprima MCP `error-404`, anti-spam moduli, modalità prova invii, ottimizzazione `sizes`/`fetchpriority`, guida `LEGGIMI-MANUTENZIONE.md` |
 
@@ -52,14 +52,14 @@ Staging: `https://dev1.minimalstudiodev.it/` · Sito solo in italiano (`it_IT`),
 
 | ID | Titolo | Percorso pubblicato | Parent | Stato | Elementi | Note |
 |---|---|---|---|---|---|---|
-| `254` | Home | `/` | — | **`publish`** | 153 | Impostata come `page_on_front`; include modulo `e-form` (honeypot ultimo) e recensioni |
+| `254` | Home | `/` | — | **`publish`** | 152 | Impostata come `page_on_front`; modulo `e-form` (`email` + `collect-submissions` in *Elementor → Invii*, honeypot ultimo) e recensioni |
 | `268` | Il Centro e il Metodo | `/chi-siamo/` | — | **`publish`** | 88 | — |
 | `274` | Apparecchi acustici | `/apparecchi-acustici/` | — | **`publish`** | 141 | 5 FAQ `e-accordion` (`FAQPage` JSON-LD attivo) |
 | `280` | Prezzi | `/apparecchi-acustici/prezzi/` | `#274` | **`publish`** | 105 | 3 FAQ `e-accordion` (`FAQPage` JSON-LD attivo) |
 | `286` | Servizi | `/servizi/` | — | **`publish`** | 79 | — |
 | `292` | Controllo dell’udito | `/servizi/controllo-udito/` | `#286` | **`publish`** | 96 | 4 FAQ `e-accordion` (`FAQPage` JSON-LD attivo) |
 | `298` | Riparazione e assistenza | `/servizi/riparazione-assistenza-apparecchi-acustici/` | `#286` | **`publish`** | 97 | 3 FAQ `e-accordion` (`FAQPage` JSON-LD attivo) |
-| `304` | Contatti | `/contatti/` | — | **`publish`** | 107 | Include modulo `e-form` (honeypot ultimo) e mappa Google a consenso |
+| `304` | Contatti | `/contatti/` | — | **`publish`** | 95 | Modulo `e-form` (`email` + `collect-submissions` in *Elementor → Invii*, honeypot ultimo) e mappa Google a consenso |
 | `3` | Privacy Policy | `/privacy-policy/` | — | **`publish`** | 76 | Testo bozza di esempio da validare con consulente prima del lancio |
 | `315` | Cookie Policy | `/cookie-policy/` | — | **`publish`** | 42 | Testo bozza di esempio da validare con consulente prima del lancio |
 | `321` | Note legali | `/note-legali/` | — | **`publish`** | 48 | Testo bozza di esempio da validare con consulente prima del lancio |
