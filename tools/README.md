@@ -28,5 +28,6 @@ Backup, ZIP e schermate vanno in `tools/out/` (ignorata da Git).
 | `node tools/verifica-seo.js` | Verifica sulle 11 pagine + 404: HTTP 200/404, title e description esatti e unici, OG, H1, alt, FAQPage JSON-LD, `noindex` |
 | `node tools/controllo-link.js` | Verifica tutti i link interni, le ancore nel DOM, assenza di `/proposta-b/` e voce attiva `aria-current="page"` |
 | `node tools/verifica-contenuti.js` | Verifica anno corrente, coerenza recapiti, assenza proposta B/Google Fonts e censimento segnaposto per la Fase 6 |
+| `node tools/aggiorna-testi-seo.js --piano\|--esegui\|--rollback [--solo ...]` | Applica e pubblica i testi SEO definitivi dello specialist (3ª persona) + SEO Title/Description sulle 8 pagine principali |
 | `node tools/parita.js <nome> <url-mockup> <url-staging\|@id>` | Confronto pixel a pixel, Δ altezza e scroll orizzontale (1440, 390, 320 px) |
 | `node tools/affianca.js <nome> <larghezza> <y0> <y1> [--diff]` | Affianca gli screenshot di `parita.js` |

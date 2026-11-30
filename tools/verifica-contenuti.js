@@ -65,7 +65,7 @@ const PAGINE = [
   console.log('OK   Zero riferimenti a proposta-b e zero Google Fonts nel markup HTML');
   console.log('OK   Recapiti coerenti (da pizzuti_dati):', JSON.stringify(recapitiTrovati));
 
-  const recOk = recapitiTrovati['/'].tel >= 3 && recapitiTrovati['/contatti/'].tel >= 4
+  const recOk = recapitiTrovati['/'].tel >= 3 && recapitiTrovati['/contatti/'].tel >= 3 && recapitiTrovati['/contatti/'].telHref >= 5
     && recapitiTrovati['/contatti/'].email >= 2 && recapitiTrovati['/contatti/'].indirizzo >= 2;
   if (!recOk) { errori++; console.log('FAIL Recapiti mancanti o incoerenti tra Home/Contatti/Header/Footer'); }
 

@@ -10,14 +10,14 @@ const path = require('path');
 const BASE = 'https://dev1.minimalstudiodev.it';
 const distDir = path.resolve(__dirname, '..', 'mockup', 'dist');
 const PAGINE = [
-  { percorso: '/', file: 'index.html', faq: false },
-  { percorso: '/chi-siamo/', file: 'chi-siamo/index.html', faq: false },
-  { percorso: '/apparecchi-acustici/', file: 'apparecchi-acustici/index.html', faq: true },
-  { percorso: '/apparecchi-acustici/prezzi/', file: 'apparecchi-acustici/prezzi/index.html', faq: true },
-  { percorso: '/servizi/', file: 'servizi/index.html', faq: false },
-  { percorso: '/servizi/controllo-udito/', file: 'servizi/controllo-udito/index.html', faq: true },
-  { percorso: '/servizi/riparazione-assistenza-apparecchi-acustici/', file: 'servizi/riparazione-assistenza-apparecchi-acustici/index.html', faq: true },
-  { percorso: '/contatti/', file: 'contatti/index.html', faq: false },
+  { percorso: '/', title: 'Centro Acustico a Cosenza | Centro Acustico Pizzuti', desc: 'Centro acustico a Cosenza: apparecchi acustici, controllo gratuito dell’udito e assistenza. Contatta il Centro Acustico Pizzuti per un appuntamento.', faq: false },
+  { percorso: '/chi-siamo/', title: 'Dott. Pasqualino Pizzuti e il suo Metodo | Cosenza', desc: 'Conosci il Dott. Pasqualino Pizzuti, tecnico audioprotesista a Cosenza. Scopri la sua esperienza dal 1999 e il metodo del Centro Acustico Pizzuti.', faq: false },
+  { percorso: '/apparecchi-acustici/', title: 'Apparecchi Acustici a Cosenza | Centro Pizzuti', desc: 'Apparecchi acustici a Cosenza: retroauricolari, RIC ed endoauricolari. Prova fino a 30 giorni, regolazioni e controlli per 2 anni. Contattaci.', faq: true },
+  { percorso: '/apparecchi-acustici/prezzi/', title: 'Prezzi Apparecchi Acustici a Cosenza | Centro Pizzuti', desc: 'Quanto costa un apparecchio acustico: cosa incide sul prezzo, prova fino a 30 giorni, regolazioni e controlli per 2 anni al Centro Acustico Pizzuti.', faq: true },
+  { percorso: '/servizi/', title: 'Servizi per l’Udito a Cosenza | Centro Acustico Pizzuti', desc: 'Controllo gratuito dell’udito, apparecchi acustici, prova, riparazioni e auricolari su misura a Cosenza. Scopri i servizi del Centro Acustico Pizzuti.', faq: false },
+  { percorso: '/servizi/controllo-udito/', title: 'Controllo Gratuito dell’Udito a Cosenza | Pizzuti', desc: 'Controllo gratuito dell’udito a Cosenza con otoscopia ed esame audiometrico tonale. Circa 20 minuti, anche a domicilio. Prenota un appuntamento.', faq: true },
+  { percorso: '/servizi/riparazione-assistenza-apparecchi-acustici/', title: 'Riparazione Apparecchi Acustici Cosenza | Pizzuti', desc: 'Riparazione e assistenza apparecchi acustici a Cosenza. Interventi su Bernafon, Phonak, Signia e Widex, anche acquistati altrove. Contattaci.', faq: true },
+  { percorso: '/contatti/', title: 'Contatti e Indirizzo | Centro Acustico Pizzuti Cosenza', desc: 'Contatta il Centro Acustico Pizzuti a Cosenza per controlli gratuiti dell’udito, apparecchi acustici e assistenza. Si riceve su appuntamento.', faq: false },
   { percorso: '/privacy-policy/', file: 'privacy-policy/index.html', faq: false },
   { percorso: '/cookie-policy/', file: 'cookie-policy/index.html', faq: false },
   { percorso: '/note-legali/', file: 'note-legali/index.html', faq: false },
@@ -33,9 +33,13 @@ const dec = (s) => String(s || '')
   let errori = 0;
 
   for (const p of PAGINE) {
-    const mHtml = fs.readFileSync(path.join(distDir, p.file), 'utf8');
-    const expTitle = dec((/<title>([\s\S]*?)<\/title>/i.exec(mHtml) || [])[1] || '').trim();
-    const expDesc = dec((/<meta name="description" content="([^"]*)"/i.exec(mHtml) || [])[1] || '').trim();
+    let expTitle = p.title;
+    let expDesc = p.desc;
+    if (!expTitle && p.file) {
+      const mHtml = fs.readFileSync(path.join(distDir, p.file), 'utf8');
+      expTitle = dec((/<title>([\s\S]*?)<\/title>/i.exec(mHtml) || [])[1] || '').trim();
+      expDesc = dec((/<meta name="description" content="([^"]*)"/i.exec(mHtml) || [])[1] || '').trim();
+    }
 
     const r = await fetch(BASE + p.percorso);
     const h = await r.text();

@@ -4,6 +4,14 @@ Voci brevi (5-10 righe): data, attività, ID creati/modificati, esito delle veri
 
 ---
 
+## 2026-11-30 — Testi SEO definitivi (3ª persona), WP Mail SMTP 4.10.5 e Complianz GDPR 7.5.9
+
+- Commit e push chiusura Fase 5 su `origin/main` (`880c139`).
+- Installati e configurati (con conferma utente) **`WP Mail SMTP` `4.10.5`** (mittente `Centro Acustico Pizzuti`, pronto per credenziali SMTP definitive in produzione) e **`Complianz GDPR` `7.5.9`** (wizard Italia/UE completato, collegato alle pagine esistenti `#315` Cookie Policy e `#3` Privacy Policy, banner cookie in palette Pizzuti `bottom-right`, sollevato sopra `.contact-bar` su `<900px`, 0 Google Fonts; `Novamira group_id: 4714ada0893b7649087b0771e45fa116`).
+- Aggiornati `pizzuti_dati` (`marchi = "Bernafon, Phonak, Signia, Widex"`) e **`pizzuti-core` `1.0.6`** (ZIP `206953 byte`, `pizzuti.css` `sha1 3a486fef2a`, nuovi motivi modulo incluso `?motivo=domicilio`, 0 errori PHP).
+- Applicati e pubblicati i testi SEO definitivi dello specialist (tono in 3ª persona, 4 marchi ufficiali, laurea + Albo TSRM/PSTRP Cosenza n. 48, controllo gratuito 20 min otoscopia+audiometria, servizio a domicilio 10/50 km, prova fino a 30gg, regolazioni/controlli 2 anni, solo su appuntamento, moduli con Email facoltativa + honeypot ultimo campo) su tutte le **8 pagine** (`#254`, `#268`, `#274`, `#280`, `#286`, `#292`, `#298`, `#304`) via `tools/aggiorna-testi-seo.js --esegui` (0 avvisi, backup in `tools/out/seo-update-backup.json`).
+- Verifiche live post-aggiornamento: `verifica-seo.js` = **11/11** SEO Title e Meta Description definitivi + **4/4** `FAQPage` JSON-LD (0 errori); `controllo-link.js` = **11/11** percorsi + **76/76** ancore + **4/4** voci attive (0 errori); `verifica-contenuti.js` = 0 errori bloccanti; `verifica-font.js` = **0** Google Fonts anche con Complianz; `collaudo-modulo.js` = **6/6** verdi (inclusi `Email` facoltativa e `?motivo=domicilio`); scheda **Stato** = `[OK] Plugin SMTP`, `[OK] Plugin banner cookie`, entrambi i moduli `[OK] Honeypot ultimo campo`, unico rosso residuo i 7 dati "esempio".
+
 ## 2026-11-30 — Fase 5: pubblicazione in staging, verifiche complete sugli URL reali e consegna
 
 - Pubblicate (con conferma utente, `noindex` attivo) tutte le **11 pagine** della proposta A (`#254`, `#268`, `#274`, `#280`, `#286`, `#292`, `#298`, `#304`, `#3`, `#315`, `#321`) e impostata **Home `#254`** come pagina iniziale statica (`show_on_front = page`, `page_on_front = 254`, `wp_page_for_privacy_policy = 3`, permalink rigenerati, Novamira `group_id: 2983308c0b7b75a45689bb5adb111fa9`).

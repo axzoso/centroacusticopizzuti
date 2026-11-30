@@ -468,3 +468,17 @@ body.pizzuti .elementor .form.form-state-error .pizzuti-form-err {
 body.pizzuti .elementor .form .pizzuti-form-err {
   background: #fdebec; color: var(--red-deep); border: 2px solid var(--red-deep);
 }
+
+/* ===== Complianz GDPR: banner cookie coerente con la palette e mai sovrapposto a .contact-bar ==== */
+body.pizzuti .cmplz-cookiebanner {
+  font-family: var(--font);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 42px -16px rgb(11 26 44 / .32);
+}
+@media (max-width: 899px) {
+  body.pizzuti .cmplz-cookiebanner,
+  body.pizzuti #cmplz-manage-consent .cmplz-manage-consent {
+    bottom: 5.75rem !important;
+  }
+}

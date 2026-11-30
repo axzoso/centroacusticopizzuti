@@ -113,11 +113,9 @@ Regole da rispettare mentre si sviluppa in Astro, così il passaggio dopo sarà 
 Stato dell'ambiente WordPress (aggiornato 2026-11-30, Fase 5 completata — staging consegnato, solo proposta A):
 
 - ✅ Staging pubblico con `noindex` su `https://dev1.minimalstudiodev.it/` (WordPress 7.1.5, PHP 8.3.37, tema **Hello Elementor 3.5.2**, Elementor + Pro 4.4.2 Expert V4, Novamira 2.0.0, permalink `/%postname%/`, fuso `Europe/Rome`, Google Fonts Elementor spenti, Home `#254` impostata come pagina iniziale statica).
-- ✅ Plugin **`pizzuti-core` 1.0.5** installato e attivo (ZIP `206 KB`): CSS generato da `tools/port-css.js` (`sha1 20c6eebcf8`), Montserrat Variable locale (**0 Google Fonts**), favicon dal logo, 16 shortcode Dati del Centro, 5 posizioni menu, skip-link `#contenuto`, SEO + compatibilità Yoast, anti-spam e modalità prova moduli, menu **Centro Pizzuti** (7 schede, guida `LEGGIMI-MANUTENZIONE.md` aggiornata).
-- ✅ Libreria media popolata con **19 immagini placeholder** (`#45`–`#61`, `#136`–`#137`, mappa in `tools/css/immagini.json`, da sostituire con le foto definitive approvate prima della produzione).
-- ✅ Fase 3 **pubblicata**: 5 menu WordPress (`#3`–`#7`) + 4 template Theme Builder Elementor Pro (`#122` Header, `#125` Footer, `#128` Barra mobile, `#133` Errore 404).
-- ✅ Fasi 4 e 5 **completate e verificate sugli URL reali** (`0` errori su `verifica-seo.js`, `controllo-link.js`, `salute-pagine.js`, `verifica-font.js`, `verifica-contenuti.js`, `collaudo-modulo.js` 6/6, `verifica-fase2.js`): tutte le **11 pagine** pubblicate in staging (`#254`, `#268`, `#274`, `#280`, `#286`, `#292`, `#298`, `#304`, `#3`, `#315`, `#321`), Home `@1440px` = **661 KB**, `0px` scroll orizzontale a 1440/390/320 px.
-- ⬜ Fase 6 (pre-lancio — decisioni del cliente): dati reali al posto degli esempi, foto definitive al posto dei placeholder, testi legali validati, banner cookie, SMTP, dominio definitivo, rimozione `noindex`.
+- ✅ Plugin **`pizzuti-core` 1.0.6** (`sha1 3a486fef2a`, 4 marchi ufficiali `Bernafon, Phonak, Signia, Widex`, 0 Google Fonts), **`WP Mail SMTP` 4.10.5** e **`Complianz GDPR` 7.5.9** (banner cookie in palette Pizzuti collegato a `#315`/`#3`, non sovrapposto a `.contact-bar` su mobile) installati, configurati e attivi.
+- ✅ Testi SEO definitivi dello specialist (tono in 3ª persona, Albo n. 48, 20 min otoscopia/audiometria, domicilio 10/50 km, prova 30gg, controlli 2 anni, solo su appuntamento, moduli con campo Email facoltativo) applicati e pubblicati sulle 8 pagine principali (`tools/aggiorna-testi-seo.js`) con `0` errori su tutte le verifiche.
+- ⬜ Fase 6 (pre-lancio — decisioni del cliente): dati reali al posto dei 7 campi "esempio", foto definitive al posto dei placeholder, testi legali validati, credenziali SMTP definitive, dominio definitivo e rimozione `noindex`.
 
 ---
 

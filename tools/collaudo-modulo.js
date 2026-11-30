@@ -47,6 +47,8 @@ async function provaInvio(url, { motivoQuery = null, honeypot = false, messaggio
       if (!form) throw new Error('form.form non trovato');
       set(form.querySelector('input[type="text"]'), 'Mario Rossi Collaudo');
       set(form.querySelector('input[type="tel"]'), '0984 999 888');
+      const em = form.querySelector('input[type="email"]');
+      if (em) set(em, 'collaudo@example.com');
       set(form.querySelector('textarea'), ${JSON.stringify(messaggio)});
       const cb = form.querySelector('input[type="checkbox"]');
       if (cb && !cb.checked) cb.click();
@@ -79,7 +81,7 @@ async function provaInvio(url, { motivoQuery = null, honeypot = false, messaggio
   const el = await connetti('elementor');
   const BASE = 'https://dev1.minimalstudiodev.it';
   const target = [
-    { chiave: 'contatti', id: st.contatti.id, stato: st.contatti.stato, percorso: st.contatti.percorso, motivoQuery: 'auricolari', attesoMotivo: 'auricolari' },
+    { chiave: 'contatti', id: st.contatti.id, stato: st.contatti.stato, percorso: st.contatti.percorso, motivoQuery: 'domicilio', attesoMotivo: 'domicilio' },
     { chiave: 'home', id: st.home.id, stato: st.home.stato, percorso: st.home.percorso, motivoQuery: 'ssn', attesoMotivo: 'SSN' },
   ];
 

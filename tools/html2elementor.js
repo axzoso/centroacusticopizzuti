@@ -183,33 +183,41 @@ function converti(nodiIn, opzioni = {}) {
     conta('e-form');
     const idPrefix = file.includes('contatti') ? 'ct' : 'hm';
     const optMotivi = [
-      'Vorrei prenotare un controllo dell’udito',
-      'Cerco aiuto per una persona cara',
-      'Ho già un apparecchio e mi serve assistenza',
-      'Vorrei informazioni sui contributi SSN',
-      'Vorrei informazioni sugli auricolari su misura',
-      'Vorrei un preventivo',
-      'Altro',
+      'Controllo gratuito dell’udito',
+      'Informazioni sugli apparecchi acustici',
+      'Riparazione e assistenza',
+      'Controllo dell’udito a domicilio',
+      'Contributi SSN e informazioni',
+      'Auricolari su misura',
+      'Altre informazioni',
     ];
     const fNome = W('e-div-block', { tag: 'div' }, ['field'], [
-      W('e-form-label', { tag: 'label', text: 'Il tuo nome', 'input-id': `${idPrefix}-nome` }, [], [], 'lbl-nome'),
+      W('e-form-label', { tag: 'label', text: 'Nome e cognome', 'input-id': `${idPrefix}-nome` }, [], [], 'lbl-nome'),
       W('e-form-input', {
         _cssid: `${idPrefix}-nome`, type: 'text', required: true, autocomplete: true,
-        'webmcp-param-description': 'Nome della persona che richiede di essere richiamata.',
+        'webmcp-param-description': 'Nome e cognome della persona che richiede di essere ricontattata.',
       }, [], [], 'in-nome'),
     ], 'field-nome');
 
     const fTel = W('e-div-block', { tag: 'div' }, ['field'], [
-      W('e-form-label', { tag: 'label', text: 'Numero di telefono', 'input-id': `${idPrefix}-tel` }, [], [], 'lbl-tel'),
+      W('e-form-label', { tag: 'label', text: 'Telefono', 'input-id': `${idPrefix}-tel` }, [], [], 'lbl-tel'),
       W('e-form-input', {
         _cssid: `${idPrefix}-tel`, type: 'tel', required: true, autocomplete: true,
-        'webmcp-param-description': 'Numero di telefono su cui essere richiamati dal Centro.',
+        'webmcp-param-description': 'Numero di telefono su cui essere ricontattati dal Centro.',
       }, [], [], 'in-tel'),
-      W('e-paragraph', { tag: 'span', paragraph: 'Ti richiamo io.' }, ['hint'], [], 'hint-tel'),
+      W('e-paragraph', { tag: 'span', paragraph: 'Il Centro ti richiamerà appena possibile.' }, ['hint'], [], 'hint-tel'),
     ], 'field-tel');
 
+    const fEmail = W('e-div-block', { tag: 'div' }, ['field'], [
+      W('e-form-label', { tag: 'label', text: 'Email <span class="hint">(facoltativa)</span>', 'input-id': `${idPrefix}-email` }, [], [], 'lbl-email'),
+      W('e-form-input', {
+        _cssid: `${idPrefix}-email`, type: 'email', required: false, autocomplete: true,
+        'webmcp-param-description': 'Indirizzo email facoltativo per ricevere risposta.',
+      }, [], [], 'in-email'),
+    ], 'field-email');
+
     const fMotivo = W('e-div-block', { tag: 'div' }, ['field'], [
-      W('e-form-label', { tag: 'label', text: 'Come posso aiutarti?', 'input-id': `${idPrefix}-motivo` }, [], [], 'lbl-motivo'),
+      W('e-form-label', { tag: 'label', text: 'Motivo della richiesta', 'input-id': `${idPrefix}-motivo` }, [], [], 'lbl-motivo'),
       W('e-form-select', {
         _cssid: `${idPrefix}-motivo`, name: 'motivo',
         options: optMotivi.map((v) => ({ key: v, value: v })),
@@ -219,7 +227,7 @@ function converti(nodiIn, opzioni = {}) {
     ], 'field-motivo');
 
     const fMsg = W('e-div-block', { tag: 'div' }, ['field'], [
-      W('e-form-label', { tag: 'label', text: 'Un messaggio, se vuoi <span class="hint">(facoltativo)</span>', 'input-id': `${idPrefix}-msg` }, [], [], 'lbl-msg'),
+      W('e-form-label', { tag: 'label', text: 'Messaggio <span class="hint">(facoltativo)</span>', 'input-id': `${idPrefix}-msg` }, [], [], 'lbl-msg'),
       W('e-form-textarea', {
         _cssid: `${idPrefix}-msg`, rows: 4, required: false, resizable: true,
         'webmcp-param-description': 'Messaggio facoltativo per il Centro.',
@@ -238,29 +246,29 @@ function converti(nodiIn, opzioni = {}) {
       }, [], [], 'lbl-privacy'),
     ], 'field-privacy');
 
-    const submit = W('e-form-submit-button', { text: 'Richiamami', tag: 'button' }, ['btn', 'btn-primary'], [], 'btn-invia');
-    const note = W('e-paragraph', { tag: 'p', paragraph: 'Preferisci parlare subito? Chiamami o scrivimi su WhatsApp: è più veloce.' }, ['form-note'], [], 'form-note');
+    const submit = W('e-form-submit-button', { text: 'Invia la richiesta', tag: 'button' }, ['btn', 'btn-primary'], [], 'btn-invia');
+    const note = W('e-paragraph', { tag: 'p', paragraph: 'Il Centro riceve esclusivamente su appuntamento. Per fissarlo rapidamente puoi chiamare o scrivere su WhatsApp.' }, ['form-note'], [], 'form-note');
     const okMsg = W('e-form-success-message', {}, ['form-sent', 'pizzuti-form-ok'], [
-      W('e-paragraph', { tag: 'p', paragraph: 'Grazie! La richiesta è stata inviata: ti richiamo appena posso.' }, [], [], 'msg-ok-t'),
+      W('e-paragraph', { tag: 'p', paragraph: 'Grazie! La richiesta è stata inviata: verrai ricontattato al più presto dal Centro Acustico Pizzuti.' }, [], [], 'msg-ok-t'),
     ], 'msg-ok');
     const errMsg = W('e-form-error-message', {}, ['form-sent', 'pizzuti-form-err'], [
-      W('e-paragraph', { tag: 'p', paragraph: 'Non siamo riusciti a inviare la richiesta. Riprova fra poco oppure chiamami o scrivimi su WhatsApp.' }, [], [], 'msg-err-t'),
+      W('e-paragraph', { tag: 'p', paragraph: 'Non è stato possibile inviare la richiesta. Riprova fra poco oppure chiama o scrivi su WhatsApp.' }, [], [], 'msg-err-t'),
     ], 'msg-err');
     // Honeypot SEMPRE ultimo figlio del modulo (requisito §4.2 / scheda Stato).
     const honeypot = W('e-form-honeypot', {}, [], [], 'honeypot');
 
     return [W('e-form', cssid({
-      'form-name': file.includes('contatti') ? 'Richiesta ricontatto (Contatti)' : 'Richiesta ricontatto (Home)',
+      'form-name': file.includes('contatti') ? 'Richiesta appuntamento (Contatti)' : 'Richiesta appuntamento (Home)',
       'actions-after-submit': ['email'],
       email: {
         to: ['info@centroacusticopizzuti.it'],
-        subject: 'Nuova richiesta di ricontatto dal sito',
+        subject: 'Nuova richiesta di contatto dal sito',
         message: '[all-fields]',
         'send-as': 'html',
         'from-name': 'Centro Acustico Pizzuti',
       },
     }, n), [...classi(n), ...classiDataAttr(n)], [
-      fNome, fTel, fMotivo, fMsg, fPrivacy, submit, note, okMsg, errMsg, honeypot,
+      fNome, fTel, fEmail, fMotivo, fMsg, fPrivacy, submit, note, okMsg, errMsg, honeypot,
     ], 'contact-form')];
   }
 

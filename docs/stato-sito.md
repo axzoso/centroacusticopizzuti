@@ -12,7 +12,9 @@ Staging: `https://dev1.minimalstudiodev.it/` · Sito solo in italiano (`it_IT`),
 | Elementor | `4.4.2` (attivo) | Editor atomico V4 **attivo**; Kit attivo **ID `6`** (CSS personalizzato **vuoto**) |
 | Elementor Pro | `4.4.2` (attivo) | Licenza attiva, piano **Expert**; `theme_builder_v2` attivo |
 | Novamira | `2.0.0` (attivo) | CLI `@novamira/cli` `1.4.0` autenticato via OAuth (profilo `dev1.minimalstudiodev.it`) |
-| **`pizzuti-core`** | **`1.0.5` (attivo)** | Menu **Centro Pizzuti** (7 schede), riquadro **SEO Pizzuti**, `pizzuti.css` generato (`79 KB`, `sha1 20c6eebcf8`), `pizzuti.js` (toggle `.m-menu`, `body#top`, animazioni scroll, `?motivo=`, mappa a consenso con `mappa_embed_url` da `pizzuti_dati`), Montserrat Variable locale (`woff2`), icone favicon, 16 shortcode `[pizzuti_*]`, 5 posizioni menu registrate, skip-link Hello Elementor verso `#contenuto`, supporto anteprima MCP `error-404`, anti-spam moduli (limite link), modalità prova invii, ottimizzazione `sizes`/`fetchpriority`, guida `LEGGIMI-MANUTENZIONE.md` |
+| **`WP Mail SMTP`** | **`4.10.5` (attivo)** | Configurato mittente `Centro Acustico Pizzuti` (`from_name_force: true`, mailer `mail` pronto da commutare su SMTP definitivo con credenziali produzione) |
+| **`Complianz GDPR`** | **`7.5.9` (attivo)** | Wizard UE/Italia completato, collegato alle pagine esistenti `#315` (`/cookie-policy/`) e `#3` (`/privacy-policy/`), banner cookie in palette Pizzuti (`bottom-right`, rialzato sopra `.contact-bar` su mobile, 0 Google Fonts) |
+| **`pizzuti-core`** | **`1.0.6` (attivo)** | Menu **Centro Pizzuti** (7 schede), riquadro **SEO Pizzuti**, `pizzuti.css` generato (`80 KB`, `sha1 3a486fef2a`), `pizzuti.js` (toggle `.m-menu`, `body#top`, animazioni scroll, `?motivo=` incluso `domicilio`, mappa a consenso con `mappa_embed_url` da `pizzuti_dati`), Montserrat Variable locale (`woff2`), icone favicon, 16 shortcode `[pizzuti_*]`, 5 posizioni menu registrate, skip-link `#contenuto`, supporto anteprima MCP `error-404`, anti-spam moduli, modalità prova invii, ottimizzazione `sizes`/`fetchpriority`, guida `LEGGIMI-MANUTENZIONE.md` |
 
 ## Impostazioni WordPress ed Elementor
 
@@ -24,8 +26,8 @@ Staging: `https://dev1.minimalstudiodev.it/` · Sito solo in italiano (`it_IT`),
 | Fuso orario | **`Europe/Rome`** | — |
 | Titolo / Motto | `Centro Acustico Pizzuti` / `Ascolto su misura · Cosenza` | — |
 | Elementor Google Fonts | **Spento** (`elementor_google_font = 0` + filtro plugin) | Verificato: **0 richieste a Google Fonts** |
-| Kit Elementor (`ID 6`) | CSS personalizzato **vuoto** · **187** classi globali "solo etichetta" (`--p: 0;`) · **0** variabili globali | — |
-| Opzioni plugin `pizzuti-core` | `pizzuti_dati` (default `config.ts`, 7 campi ancora marcati `esempio`), `pizzuti_antispam_max_link` (`3`), `pizzuti_prova_invio` (`0`), `pizzuti_seo_schema` (`1`, sospeso finché restano campi esempio), `pizzuti_css_aggiuntivo` (`""`) | — |
+| Kit Elementor (`ID 6`) | CSS personalizzato **vuoto** · **188** classi globali "solo etichetta" (`--p: 0;`) · **0** variabili globali | — |
+| Opzioni plugin `pizzuti-core` | `pizzuti_dati` (marchi aggiornati a **`Bernafon, Phonak, Signia, Widex`**; 7 campi ancora marcati `esempio`), `pizzuti_antispam_max_link` (`3`), `pizzuti_prova_invio` (`0`), `pizzuti_seo_schema` (`1`, sospeso finché restano campi esempio), `pizzuti_css_aggiuntivo` (`""`) | — |
 
 ## Menu WordPress (Aspetto → Menu)
 

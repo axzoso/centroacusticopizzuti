@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Centro Acustico Pizzuti Core
  * Description: Logica, grafica generata, caratteri locali, Dati del Centro (shortcode), SEO, dati strutturati, anti-spam e ottimizzazione immagini per il sito Centro Acustico Pizzuti (proposta A).
- * Version:     1.0.5
+ * Version:     1.0.6
  * Text Domain: pizzuti-core
  *
  * Architettura basata su artes-core 1.0.4:
@@ -19,7 +19,7 @@ if ( defined( 'PIZZUTI_CORE_VERSION' ) ) {
 	return;
 }
 
-define( 'PIZZUTI_CORE_VERSION', '1.0.5' );
+define( 'PIZZUTI_CORE_VERSION', '1.0.6' );
 
 if ( is_admin() ) {
 	require_once __DIR__ . '/admin/pizzuti-admin.php';
@@ -67,7 +67,7 @@ function pizzuti_dati_default() {
 			array( 'nome' => 'Facebook', 'icona' => 'facebook', 'href' => 'https://www.facebook.com/' ),
 			array( 'nome' => 'Instagram', 'icona' => 'instagram', 'href' => 'https://www.instagram.com/' ),
 		),
-		'marchi'            => 'Signia, Bernafon',
+		'marchi'            => 'Bernafon, Phonak, Signia, Widex',
 		'mostra_recensioni' => true,
 		'recensioni'        => array(
 			array(
@@ -514,13 +514,15 @@ function pizzuti_form_preselection_data() {
 	return array(
 		'mappa_embed_url' => 'https://maps.google.com/maps?q=' . $q . '&z=16&output=embed',
 		'motivi'          => array(
-			'controllo'  => 'Vorrei prenotare un controllo dell’udito',
-			'caro'       => 'Cerco aiuto per una persona cara',
-			'assistenza' => 'Ho già un apparecchio e mi serve assistenza',
-			'ssn'        => 'Vorrei informazioni sui contributi SSN',
-			'auricolari' => 'Vorrei informazioni sugli auricolari su misura',
-			'preventivo' => 'Vorrei un preventivo',
-			'altro'      => 'Altro',
+			'controllo'  => 'Controllo gratuito dell’udito',
+			'apparecchi' => 'Informazioni sugli apparecchi acustici',
+			'assistenza' => 'Riparazione e assistenza',
+			'domicilio'  => 'Controllo dell’udito a domicilio',
+			'ssn'        => 'Contributi SSN e informazioni',
+			'auricolari' => 'Auricolari su misura',
+			'preventivo' => 'Informazioni sugli apparecchi acustici',
+			'caro'       => 'Controllo gratuito dell’udito',
+			'altro'      => 'Altre informazioni',
 		),
 		'i18n'   => array(
 			'contatti_rapidi' => pizzuti_t( 'Contatti rapidi', 'aria_contatti_rapidi' ),
